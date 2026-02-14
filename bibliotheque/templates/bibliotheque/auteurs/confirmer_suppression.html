@@ -1,0 +1,26 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Supprimer un Auteur{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4>Confirmer la suppression</h4>
+            </div>
+            <div class="card-body">
+                <p class="lead">Êtes-vous sûr de vouloir supprimer l'auteur :</p>
+                <h5 class="text-danger">{{ auteur.nom }}</h5>
+                <p class="text-warning"> Tous les livres de cet auteur seront également supprimés !</p>
+
+                <form method="POST" class="d-flex justify-content-between mt-4">
+                    {% csrf_token %}
+                    <a href="{% url 'liste_auteurs' %}" class="btn btn-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-danger"> Supprimer définitivement</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

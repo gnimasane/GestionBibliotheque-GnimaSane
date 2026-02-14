@@ -1,0 +1,68 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Dashboard - Bibliothèque{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"> Tableau de Bord</h2>
+
+<div class="row">
+    <!-- Carte Total Livres -->
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Total Livres</h5>
+            <h3>{{ total_livres }}</h3>
+            <p>Livres enregistrés</p>
+        </div>
+    </div>
+
+    <!-- Carte Livres Disponibles -->
+    <div class="col-md-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+            <h5> Livres Disponibles</h5>
+            <h3>{{ livres_disponibles }}</h3>
+            <p>Peuvent être empruntés</p>
+        </div>
+    </div>
+
+    <!-- Carte Auteur Top -->
+    <div class="col-md-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">
+            <h5>🏆 Auteur Top</h5>
+            {% if auteur_top %}
+                <h3>{{ auteur_top.nom }}</h3>
+                <p>{{ auteur_top.nb_livres }} livre(s)</p>
+            {% else %}
+                <h3>-</h3>
+                <p>Aucun auteur</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5> Gérer les Livres</h5>
+                <a href="{% url 'liste_livres' %}" class="btn btn-primary mt-3">Voir les livres</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5> Gérer les Auteurs</h5>
+                <a href="{% url 'liste_auteurs' %}" class="btn btn-primary mt-3">Voir les auteurs</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5> Gérer les Emprunts</h5>
+                <a href="{% url 'liste_emprunts' %}" class="btn btn-primary mt-3">Voir les emprunts</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

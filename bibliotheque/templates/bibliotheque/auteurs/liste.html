@@ -1,0 +1,42 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Liste des Auteurs{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Auteurs</h2>
+    <a href="{% url 'ajouter_auteur' %}" class="btn btn-primary"> Ajouter un Auteur</a>
+</div>
+
+{% if auteurs %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Nombre de Livres</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for auteur in auteurs %}
+                <tr>
+                    <td>{{ auteur.id }}</td>
+                    <td><strong>{{ auteur.nom }}</strong></td>
+                    <td><span class="badge bg-info">{{ auteur.nb_livres }} livre(s)</span></td>
+                    <td>
+                        <a href="{% url 'modifier_auteur' auteur.id %}" class="btn btn-sm btn-warning">✏️ Modifier</a>
+                        <a href="{% url 'supprimer_auteur' auteur.id %}" class="btn btn-sm btn-danger">🗑️ Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Aucun auteur trouvé. <a href="{% url 'ajouter_auteur' %}">Ajouter un auteur</a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+notepad .gitignore
+```
+
+**Si Notepad demande "Voulez-vous créer ce fichier ?", clique sur Oui**
+
+**Copie ce contenu dans Notepad :**
+```
+# Python
+*.pyc
+__pycache__/
+*.py[cod]
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# Environnement virtuel
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
